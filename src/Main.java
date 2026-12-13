@@ -21,10 +21,6 @@ System.out.println("0. Exit");
 System.out.print("Enter your choice: ");
 choice= scanner.nextInt();
 
-
-
-
-
 switch(choice){
 case 1:
 System.out.println("Choose the vehicle type :");
@@ -34,7 +30,10 @@ System.out.println("3. Truck");
 
 System.out.println("Enter the vehicle (1-3) : ");
 int vehicleTypeChoice = scanner.nextInt();
-switch(vehicleTypeChoice){
+    scanner.nextLine();
+
+switch(vehicleTypeChoice)
+{
 case 1:
 System.out.println("Enter owner name :");
 String carOwner = scanner.nextLine();
@@ -47,25 +46,22 @@ int carYear = scanner.nextInt();
 scanner.nextLine();
 System.out.println("Enter seating capacity : ");
 int seatingCapacity =scanner.nextInt();
-garage.addVehicle(new CAR(carOwner, carBrand, carModel, carYear, seatingCapacity));
+garage.addVehicle(new car(carOwner, carBrand, carModel, carYear, seatingCapacity));
 break;
 case 2:
-    System.out.println("Enter owner name of the vehicle to update: ");
-    String updateOwner = scanner.nextLine();
-
-    System.out.println("Enter new owner name: ");
-    String owner = scanner.nextLine();
-
-    System.out.println("Enter new vehicle brand: ");
-    String brand = scanner.nextLine();
-
-    System.out.println("Enter new vehicle model: ");
-    String model = scanner.nextLine();
-
-    System.out.println("Enter new vehicle year: ");
-    int year = scanner.nextInt();
-
-    garage.updateVehicle(brand, model, year, owner, updateOwner);
+    System.out.println("Enter owner name :");
+    String motorcycleOwner = scanner.nextLine();
+    System.out.println("Enter vehicle brand :");
+    String motorcyclebrand = scanner.nextLine();
+    System.out.println("Enter vehicle model :");
+    String motorcyclemodel = scanner.nextLine();
+    System.out.println("Enter vehicle year :");
+    int motorcycleyear = scanner.nextInt();
+    scanner.nextLine();
+    System.out.println("Enter engine size : ");
+    int engineSize = scanner.nextInt();
+    scanner.nextLine(); 
+    garage.addVehicle(new Motorcycle(motorcycleOwner, motorcyclebrand, motorcyclemodel, motorcycleyear, engineSize));
     break;
 case 3:
     System.out.println("Enter owner name :");
@@ -88,7 +84,7 @@ default:
 break;
 
 case 2:
-
+scanner.nextLine();
 System.out.println("Enter owner name of the vehicle to update: ");
 
 String updateOwner = scanner.nextLine();
@@ -113,7 +109,7 @@ garage.updateVehicle(brand, model, year, owner, updateOwner);
 break;
 
 case 3:
-
+scanner.nextLine();
 System.out.println("Enter owner name of the vehicle to remove: ");
 
 String removeOwner = scanner.nextLine();
@@ -122,11 +118,11 @@ garage.removeVehicle(removeOwner);
 break;
 
 case 4:
-
+scanner.nextLine();
 garage.displayVehicles();
 break;
 case 5:
-
+scanner.nextLine();
 System.out.println("Enter owner name of the vehicle to display details: ");
 
 String displayOwner = scanner.nextLine();
